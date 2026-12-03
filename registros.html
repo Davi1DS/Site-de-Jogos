@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Registros Salvos</title>
+</head>
+<body>
+    <h1>Jogadores Cadastrados</h1>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>CPF</th>
+                <th>Senha</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for usuario in usuarios %}
+            <tr>
+                <td>{{ usuario.id }}</td>
+                <td>{{ usuario.nome }}</td>
+                <td>{{ usuario.cpf }}</td>
+                <td>{{ usuario.senha }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">Nenhum registro encontrado ainda.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <hr>
+    <nav>
+        <a href="/">Voltar para o Início</a> | 
+        <a href="/formulario">Novo Cadastro</a>
+    </nav>
+</body>
+</html>
